@@ -9,7 +9,11 @@ const {
 
 module.exports = defineConfig({
   e2e: {
-    specPattern: "cypress/e2e/**/*.feature",
+    baseUrl: "https://reqres.in",
+    specPattern: ["cypress/e2e/**/*.feature", "cypress/e2e/**/*.cy.{js,ts}"],
+    env: {
+      apiKey: "reqres-free-v1",
+    },
     async setupNodeEvents(on, config) {
       await addCucumberPreprocessorPlugin(on, config);
 
